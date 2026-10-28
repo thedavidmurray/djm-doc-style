@@ -1,0 +1,25 @@
+{
+  "title": "Order pipeline", "date": "October 2026", "mode": "Main", "mode_sub": "one order, start to finish",
+  "stations": [
+    {"x": 50,  "kind": "start",    "name": "Order",    "desc": "start"},
+    {"x": 180, "kind": "decision", "name": "Validate", "desc": "schema and\nfraud score", "model": "code"},
+    {"x": 330, "kind": "prompt",   "name": "CLASSIFY", "desc": "routes to a\nfulfilment path", "model": "model A · low"},
+    {"x": 480, "kind": "code",     "name": "Reserve",  "desc": "stock hold", "model": "code"},
+    {"x": 630, "kind": "prompt",   "name": "NOTIFY",   "desc": "writes the\ncustomer note", "model": "model B · low"},
+    {"x": 780, "kind": "option",   "name": "REVIEW",   "desc": "human check", "tag": "OPTION", "model": "staff"},
+    {"x": 950, "kind": "end",      "name": "Shipped",  "desc": "written back"}
+  ],
+  "branches": [
+    {"x1": 180, "x2": 630, "y": 430, "stations": [
+      {"x": 330, "kind": "prompt", "name": "FLAG",   "desc": "explains the\nfraud score", "model": "model C · temp 0"},
+      {"x": 480, "kind": "code",   "name": "Hold",   "desc": "manual queue", "model": "code"}
+    ]},
+    {"x1": 180, "x2": 950, "y": 560, "dash": true}
+  ],
+  "captions": [
+    {"x": 405, "y": 410, "text": "Fraud track: score above 0.8; rejoins at NOTIFY"},
+    {"x": 565, "y": 580, "text": "Fast track: trusted repeat customers skip every model step"}
+  ],
+  "legend_extra": [["option", "optional step"]],
+  "note": "Every order passes the code checks before write-back."
+}
